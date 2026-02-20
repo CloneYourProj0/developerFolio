@@ -1,34 +1,34 @@
 import {useState} from "react";
 
 export const useLocalStorage = (key, initialValue) => {
-  // State to store our value
-  // Pass initial state function to useState so logic is only executed once
+  // 用于保存状态值
+  // 给 useState 传入初始化函数，确保初始化逻辑只执行一次
   const [storedValue, setStoredValue] = useState(() => {
     try {
-      // Get from local storage by key
+      // 根据 key 从 localStorage 读取
       const item = window.localStorage.getItem(key);
-      // Parse stored json or if none return initialValue
+      // 解析已存储的 JSON；如果没有则返回 initialValue
       return item ? JSON.parse(item) : initialValue;
     } catch (error) {
-      // If error also return initialValue
+      // 发生异常时也返回 initialValue
       console.log(error);
       return initialValue;
     }
   });
 
-  // Return a wrapped version of useState's setter function that ...
-  // ... persists the new value to localStorage.
+  // 返回对 useState setter 的一层封装，
+  // 会把新值同时持久化到 localStorage
   const setValue = value => {
     try {
-      // Allow value to be a function so we have same API as useState
+      // 支持函数式更新，保持与 useState 相同的 API
       const valueToStore =
         value instanceof Function ? value(storedValue) : value;
-      // Save state
+      // 更新状态
       setStoredValue(valueToStore);
-      // Save to local storage
+      // 写入 localStorage
       window.localStorage.setItem(key, JSON.stringify(valueToStore));
     } catch (error) {
-      // A more advanced implementation would handle the error case
+      // 更完善的实现可以在这里做更细粒度的错误处理
       console.log(error);
     }
   };

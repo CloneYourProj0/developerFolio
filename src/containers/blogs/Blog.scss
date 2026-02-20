@@ -1,4 +1,4 @@
-/*Blog Cards Layout*/
+/* 博客卡片布局 */
 @import "../../_globalColor";
 
 .square {
@@ -45,7 +45,7 @@
   color: $subTitle;
 }
 
-/* Media Query */
+/* 媒体查询 */
 @media (max-width: 1380px) {
   .blog-header-text {
     font-size: 40px;

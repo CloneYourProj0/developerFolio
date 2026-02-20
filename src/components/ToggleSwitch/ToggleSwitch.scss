@@ -7,7 +7,7 @@
   height: 26px;
 }
 
-/* Fix visible slider checkbox */
+/* 修复可见的滑块复选框样式 */
 input {
   transform: scale(0.5);
 }
@@ -51,7 +51,7 @@ input:checked + .slider > .emoji {
   transform: translateX(26px);
 }
 
-/* Rounded sliders */
+/* 圆角滑块 */
 .slider.round {
   border-radius: 34px;
   display: flex;

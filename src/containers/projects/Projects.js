@@ -11,7 +11,7 @@ export default function Projects() {
   const FailedLoading = () => null;
   const renderLoader = () => <Loading />;
   const [repo, setrepo] = useState([]);
-  // todo: remove useContex because is not supported
+  // TODO: 移除 useContex，因为当前不受支持
   const {isDark} = useContext(StyleContext);
 
   useEffect(() => {

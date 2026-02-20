@@ -1,11 +1,11 @@
 @import "../../_globalColor";
 
-/*React-headroom*/
+/* React-headroom */
 .headroom-wrapper {
   max-height: 100px;
 }
 
-/* header */
+/* 头部 */
 
 .dark-menu {
   background-color: $darkBackground !important;
@@ -68,7 +68,7 @@
   padding: 0 10px;
 }
 
-/* menu */
+/* 菜单 */
 
 .header .menu {
   clear: both;
@@ -76,7 +76,7 @@
   transition: max-height 0.2s ease-out;
 }
 
-/* menu icon */
+/* 菜单图标 */
 
 .header .menu-icon {
   cursor: pointer;
@@ -130,7 +130,7 @@
   top: -5px;
 }
 
-/* menu btn */
+/* 菜单按钮 */
 
 .header .menu-btn {
   display: none;

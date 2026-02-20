@@ -3,10 +3,10 @@ import "./Top.scss";
 
 export default function Top() {
   function TopEvent() {
-    document.body.scrollTop = 0; // For Safari
-    document.documentElement.scrollTop = 0; // For Chrome, Firefox, IE and Opera
+    document.body.scrollTop = 0; // 兼容 Safari
+    document.documentElement.scrollTop = 0; // 兼容 Chrome、Firefox、IE 和 Opera
   }
-  // When the user scrolls down 20px from the top of the document, show the button
+  // 当用户向下滚动超过页面顶部 20px 时，显示按钮
   function scrollFunction() {
     if (
       document.body.scrollTop > 20 ||
@@ -22,8 +22,8 @@ export default function Top() {
   };
   window.onload = function () {
     scrollFunction();
-  }; //To make sure that this button is not visible at starting.
-  // When the user clicks on the button, scroll to the top of the document
+  }; // 确保页面初始时按钮不会可见
+  // 用户点击按钮后回到页面顶部
   return (
     <button onClick={TopEvent} id="topButton" title="Go to top">
       <i className="fas fa-hand-point-up" aria-hidden="true"></i>

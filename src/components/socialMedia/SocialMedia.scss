@@ -68,7 +68,7 @@
   background-color: $instagram;
 }
 
-/* Hover Transition */
+/* 悬停过渡效果 */
 .twitter i:hover,
 .google i:hover,
 .gitlab i:hover,
@@ -82,7 +82,7 @@
   background-color: $textColor;
 }
 
-/* Media Query */
+/* 媒体查询 */
 @media (max-width: 768px) {
   .social-media-div {
     text-align: center;

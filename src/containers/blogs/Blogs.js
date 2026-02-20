@@ -10,7 +10,7 @@ export default function Blogs() {
   function setMediumBlogsFunction(array) {
     setMediumBlogs(array);
   }
-  //Medium API returns blogs' content in HTML format. Below function extracts blogs' text content within paragraph tags
+  // Medium API 返回的博客内容是 HTML 格式。下面的函数会提取段落标签中的纯文本
   function extractTextContent(html) {
     return typeof html === "string"
       ? html

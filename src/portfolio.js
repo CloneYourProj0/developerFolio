@@ -1,22 +1,22 @@
-/* Change this file to get your personal Portfolio */
+/* 修改此文件即可生成你的个人作品集 */
 
-// To change portfolio colors globally go to the  _globalColor.scss file
+// 若要全局修改作品集配色，请前往 _globalColor.scss 文件
 
 import emoji from "react-easy-emoji";
-import splashAnimation from "./assets/lottie/splashAnimation"; // Rename to your file name for custom animation
+import splashAnimation from "./assets/lottie/splashAnimation"; // 如需自定义动画，请改为你的文件名
 
-// Splash Screen
+// 启动屏
 
 const splashScreen = {
-  enabled: true, // set false to disable splash screen
+  enabled: true, // 设为 false 可关闭启动屏
   animation: splashAnimation,
-  duration: 2000 // Set animation duration as per your animation
+  duration: 2000 // 根据动画效果设置持续时长
 };
 
-// Summary And Greeting Section
+// 简介与问候区域
 
 const illustration = {
-  animated: true // Set to false to use static SVG
+  animated: true // 设为 false 则使用静态 SVG
 };
 
 const greeting = {
@@ -26,11 +26,11 @@ const greeting = {
     "A passionate Full Stack Software Developer 🚀 having an experience of building Web and Mobile applications with JavaScript / Reactjs / Nodejs / React Native and some other cool libraries and frameworks."
   ),
   resumeLink:
-    "https://drive.google.com/file/d/1ofFdKF_mqscH8WvXkSObnVvC9kK7Ldlu/view?usp=sharing", // Set to empty to hide the button
-  displayGreeting: true // Set false to hide this section, defaults to true
+    "https://drive.google.com/file/d/1ofFdKF_mqscH8WvXkSObnVvC9kK7Ldlu/view?usp=sharing", // 留空可隐藏按钮
+  displayGreeting: true // 设为 false 可隐藏该区块，默认 true
 };
 
-// Social Media Links
+// 社交媒体链接
 
 const socialMediaLinks = {
   github: "https://github.com/saadpasta",
@@ -40,12 +40,12 @@ const socialMediaLinks = {
   facebook: "https://www.facebook.com/saad.pasta7",
   medium: "https://medium.com/@saadpasta",
   stackoverflow: "https://stackoverflow.com/users/10422806/saad-pasta",
-  // Instagram, Twitter and Kaggle are also supported in the links!
-  // To customize icons and social links, tweak src/components/SocialMedia
-  display: true // Set true to display this section, defaults to false
+  // 也支持 Instagram、Twitter 和 Kaggle 链接
+  // 若要自定义图标和社交链接，请修改 src/components/SocialMedia
+  display: true // 设为 true 显示该区块，默认 false
 };
 
-// Skills Section
+// 技能区块
 
 const skillsSection = {
   title: "What I do",
@@ -60,7 +60,7 @@ const skillsSection = {
     )
   ],
 
-  /* Make Sure to include correct Font Awesome Classname to view your icon
+  /* 请确保填写正确的 Font Awesome class 名称，否则图标不会显示
 https://fontawesome.com/icons?d=gallery */
 
   softwareSkills: [
@@ -117,13 +117,13 @@ https://fontawesome.com/icons?d=gallery */
       fontAwesomeClassname: "fab fa-docker"
     }
   ],
-  display: true // Set false to hide this section, defaults to true
+  display: true // 设为 false 可隐藏该区块，默认 true
 };
 
-// Education Section
+// 教育经历区块
 
 const educationInfo = {
-  display: true, // Set false to hide this section, defaults to true
+  display: true, // 设为 false 可隐藏该区块，默认 true
   schools: [
     {
       schoolName: "Harvard University",
@@ -147,14 +147,14 @@ const educationInfo = {
   ]
 };
 
-// Your top 3 proficient stacks/tech experience
+// 你最擅长的 3 个技术方向/栈
 
 const techStack = {
-  viewSkillBars: true, //Set it to true to show Proficiency Section
+  viewSkillBars: true, // 设为 true 显示熟练度区块
   experience: [
     {
-      Stack: "Frontend/Design", //Insert stack or technology you have experience in
-      progressPercentage: "90%" //Insert relative proficiency in percentage
+      Stack: "Frontend/Design", // 填写你有经验的技术栈或方向
+      progressPercentage: "90%" // 填写相对熟练度百分比
     },
     {
       Stack: "Backend",
@@ -165,13 +165,13 @@ const techStack = {
       progressPercentage: "60%"
     }
   ],
-  displayCodersrank: false // Set true to display codersrank badges section need to changes your username in src/containers/skillProgress/skillProgress.js:17:62, defaults to false
+  displayCodersrank: false // 设为 true 显示 codersrank 徽章，需在 src/containers/skillProgress/skillProgress.js:17:62 修改用户名，默认 false
 };
 
-// Work experience section
+// 工作经历区块
 
 const workExperiences = {
-  display: true, //Set it to true to show workExperiences Section
+  display: true, // 设为 true 显示工作经历区块
   experience: [
     {
       role: "Software Engineer",
@@ -201,15 +201,15 @@ const workExperiences = {
   ]
 };
 
-/* Your Open Source Section to View Your Github Pinned Projects
-To know how to get github key look at readme.md */
+/* 开源区块：用于展示 GitHub 置顶项目
+如何获取 GitHub key 请查看 readme.md */
 
 const openSource = {
-  showGithubProfile: "true", // Set true or false to show Contact profile using Github, defaults to true
-  display: true // Set false to hide this section, defaults to true
+  showGithubProfile: "true", // 设置 true/false 控制是否使用 GitHub 展示联系卡片，默认 true
+  display: true // 设为 false 可隐藏该区块，默认 true
 };
 
-// Some big projects you have worked on
+// 你参与过的一些大型项目
 
 const bigProjects = {
   title: "Big Projects",
@@ -224,7 +224,7 @@ const bigProjects = {
           name: "Visit Website",
           url: "http://saayahealth.com/"
         }
-        //  you can add extra buttons here.
+        // 你可以在这里添加更多按钮
       ]
     },
     {
@@ -239,11 +239,11 @@ const bigProjects = {
       ]
     }
   ],
-  display: true // Set false to hide this section, defaults to true
+  display: true // 设为 false 可隐藏该区块，默认 true
 };
 
-// Achievement Section
-// Include certificates, talks etc
+// 成就区块
+// 可包含证书、演讲等内容
 
 const achievementSection = {
   title: emoji("Achievements And Certifications 🏆 "),
@@ -303,13 +303,13 @@ const achievementSection = {
   display: true // Set false to hide this section, defaults to true
 };
 
-// Blogs Section
+// 博客区块
 
 const blogSection = {
   title: "Blogs",
   subtitle:
     "With Love for Developing cool stuff, I love to write and teach others what I have learnt.",
-  displayMediumBlogs: "true", // Set true to display fetched medium blogs instead of hardcoded ones
+  displayMediumBlogs: "true", // 设为 true 时显示抓取的 Medium 博客，而非写死的数据
   blogs: [
     {
       url: "https://blog.usejournal.com/create-a-google-assistant-action-and-win-a-google-t-shirt-and-cloud-credits-4a8d86d76eae",
@@ -324,10 +324,10 @@ const blogSection = {
         "React is a JavaScript library for building User Interface. It is maintained by Facebook and a community of individual developers and companies."
     }
   ],
-  display: true // Set false to hide this section, defaults to true
+  display: true // 设为 false 可隐藏该区块，默认 true
 };
 
-// Talks Sections
+// 演讲区块
 
 const talkSection = {
   title: "TALKS",
@@ -343,29 +343,29 @@ const talkSection = {
       event_url: "https://www.facebook.com/events/2339906106275053/"
     }
   ],
-  display: true // Set false to hide this section, defaults to true
+  display: true // 设为 false 可隐藏该区块，默认 true
 };
 
-// Podcast Section
+// 播客区块
 
 const podcastSection = {
   title: emoji("Podcast 🎙️"),
   subtitle: "I LOVE TO TALK ABOUT MYSELF AND TECHNOLOGY",
 
-  // Please Provide with Your Podcast embeded Link
+  // 请填写你的播客嵌入链接
   podcast: [
     "https://anchor.fm/codevcast/embed/episodes/DevStory---Saad-Pasta-from-Karachi--Pakistan-e9givv/a-a15itvo"
   ],
-  display: true // Set false to hide this section, defaults to true
+  display: true // 设为 false 可隐藏该区块，默认 true
 };
 
-// Resume Section
+// 简历区块
 const resumeSection = {
   title: "Resume",
   subtitle: "Feel free to download my resume",
 
-  // Please Provide with Your Podcast embeded Link
-  display: true // Set false to hide this section, defaults to true
+  // 该区块仅控制展示开关
+  display: true // 设为 false 可隐藏该区块，默认 true
 };
 
 const contactInfo = {
@@ -376,14 +376,14 @@ const contactInfo = {
   email_address: "saadpasta70@gmail.com"
 };
 
-// Twitter Section
+// Twitter 区块
 
 const twitterDetails = {
-  userName: "twitter", //Replace "twitter" with your twitter username without @
-  display: true // Set true to display this section, defaults to false
+  userName: "twitter", // 将 "twitter" 替换为你的用户名（不含 @）
+  display: true // 设为 true 显示该区块，默认 false
 };
 
-const isHireable = false; // Set false if you are not looking for a job. Also isHireable will be display as Open for opportunities: Yes/No in the GitHub footer
+const isHireable = false; // 如果你当前不求职请设为 false；该值会在 GitHub 页脚中显示为 Open for opportunities: Yes/No
 
 export {
   illustration,
