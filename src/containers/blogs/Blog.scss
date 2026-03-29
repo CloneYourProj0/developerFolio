@@ -1,70 +1,37 @@
-/* 博客卡片布局 */
-@import "../../_globalColor";
+@import "../../_neoBrutal";
 
-.square {
-  width: 440px;
-  height: 430px;
-  background: $textColorDark;
-  border-radius: 4px;
-  box-shadow: 0px 20px 50px $darkBoxShadow;
-  -webkit-transition: all 0.3s ease;
-  -o-transition: all 0.3s ease;
-  transition: all 0.3s ease;
-  margin-top: 30px;
-}
-
-.square:hover {
-  box-shadow: 0 20px 40px $lightBoxShadow;
+.blog-header {
+  @include neo-card($neoWhite, 12px 12px 0 0 $neoBlack);
+  padding: 24px;
+  margin-bottom: 24px;
 }
 
 .blog-header-text {
-  font-size: 56px;
-  font-weight: 400;
+  @include neo-heading(clamp(2.5rem, 3.8vw, 4rem));
 }
 
 .blog-subtitle {
-  text-transform: uppercase;
+  margin: 16px 0 0;
 }
-.blog-main-div > * {
-  flex: 1;
-  margin-bottom: 30px;
-}
+
 .blog-main-div {
   display: flex;
 }
-.blog-image-div > img {
-  max-width: 100%;
-  height: auto;
-}
+
 .blog-text-div {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(400px, 1fr));
-  gap: 32px;
-}
-.subTitle {
-  color: $subTitle;
+  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  gap: 20px;
+  width: 100%;
 }
 
-/* 媒体查询 */
-@media (max-width: 1380px) {
-  .blog-header-text {
-    font-size: 40px;
-  }
-}
 @media (max-width: 768px) {
-  .blog-header-text {
-    font-size: 30px;
-    text-align: center;
+  .blog-header {
+    padding: 18px;
   }
-  .blog-subtitle {
-    font-size: 16px;
-    line-height: normal;
-    text-align: center;
-  }
-}
 
-@media screen and (max-width: 480px) and (min-width: 300px) {
-  .blog-text-div {
-    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  .blog-header-text,
+  .blog-subtitle {
+    text-align: center;
   }
 }

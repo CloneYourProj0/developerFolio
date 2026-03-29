@@ -1,90 +1,119 @@
-@import "../../_globalColor";
-
-.card-image {
-  max-width: 100%;
-  height: auto;
-  width: 250px;
-}
-.card-title {
-  color: $titleColor;
-  font-size: 22px;
-  line-height: 24px;
-  font-weight: 700;
-  margin: 15px 0 0 0;
-}
-.card-subtitle {
-  color: $cardSubtitle;
-  font-size: 17px;
-  line-height: 1.5rem;
-}
-.project-card {
-  display: flex;
-  flex-direction: column;
-  background-color: $lightBackground2;
-  padding: 1.5rem;
-  border-radius: 10px;
-  border: 1px solid $lightBorder1;
-  justify-content: center;
-}
-.project-card-light {
-  box-shadow: $lightBoxShadowDark 0px 10px 30px -15px;
-  -webkit-transition: all 0.3s ease;
-  -o-transition: all 0.3s ease;
-  transition: all 0.3s ease;
-}
-
-.project-card-dark {
-  box-shadow: 0px 10px 30px -15px $darkBoxShadow;
-  -webkit-transition: all 0.3s ease;
-  -o-transition: all 0.3s ease;
-  transition: all 0.25s ease;
-}
-
-.project-detail {
-  text-align: center;
-}
-.project-card-light:hover {
-  box-shadow: $lightBoxShadowDark 0px 20px 30px -10px;
-}
-.project-card-dark:hover {
-  box-shadow: 0px 20px 30px -10px $darkBoxShadow;
-}
-.project-image {
-  position: relative;
-  height: 250px;
-  overflow: hidden;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-}
+@import "../../_neoBrutal";
 
 .projects-container {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-  gap: 1rem 1rem;
+  gap: 20px;
+}
+
+.project-subtitle {
+  margin: 16px 0 22px;
+}
+
+.project-card {
+  @include neo-card($neoWhite, 8px 8px 0 0 $neoBlack);
+  display: flex;
+  flex-direction: column;
+  min-height: 100%;
+  padding: 18px;
+  transition:
+    transform 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.project-card:hover {
+  box-shadow: none;
+  transform: translate(8px, 8px);
+}
+
+.project-card:nth-child(3n + 1) {
+  background: $neoWhite;
+}
+
+.project-card:nth-child(3n + 2) {
+  background: $neoCyan;
+}
+
+.project-card:nth-child(3n) {
+  background: $neoYellow;
+}
+
+.project-image {
+  @include neo-card-small($neoWhite);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 220px;
+  padding: 14px;
+}
+
+.card-image {
+  max-width: 100%;
+  width: 220px;
+  height: auto;
+}
+
+.project-detail {
+  margin-top: 18px;
+  text-align: left;
+}
+
+.project-card .card-title {
+  margin: 0;
+  color: $neoBlack;
+  font-size: 1.4rem;
+  font-weight: 900;
+  letter-spacing: -0.05em;
+  line-height: 1;
+  text-transform: uppercase;
+}
+
+.project-card .card-subtitle {
+  margin: 14px 0 0;
+  color: $neoBlack;
+  font-family: "Courier New", Courier, monospace;
+  font-size: 0.82rem;
+  line-height: 1.8;
+  text-transform: uppercase;
+}
+
+.project-card-footer {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 18px;
 }
 
 .project-card-footer span.project-tag {
-  background: $buttonColor;
-  color: $lightBackground3;
-  vertical-align: middle;
-  align-items: center;
-  border-radius: 4px;
-  display: inline-flex;
-  font-size: 0.75rem;
-  height: 2em;
-  justify-content: center;
-  white-space: nowrap;
-  line-height: 1.5;
-  margin: 0 0.5rem 0.5rem 0;
-  padding: 0 0.75em;
+  @include neo-card-small($neoPink);
+  padding: 8px 10px;
+  color: $neoBlack;
+  font-family: "Courier New", Courier, monospace;
+  font-size: 0.72rem;
+  font-weight: 700;
+  line-height: 1.4;
+  text-transform: uppercase;
   cursor: pointer;
-  transition: 0.2s ease-in;
+  transition:
+    transform 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.project-card-footer span.project-tag:hover {
+  box-shadow: none;
+  transform: translate(4px, 4px);
 }
 
 @media (max-width: 768px) {
   .project-subtitle {
-    font-size: 16px;
     text-align: center;
+  }
+
+  .project-detail {
+    text-align: center;
+  }
+
+  .project-card-footer {
+    justify-content: center;
   }
 }

@@ -1,18 +1,17 @@
-@import "../../_globalColor";
+@import "../../_neoBrutal";
 
 .skills-main-div {
-  display: flex;
-  width: 100%;
+  @include neo-card($neoWhite, 12px 12px 0 0 $neoBlack);
+  display: grid;
+  grid-template-columns: minmax(280px, 0.92fr) minmax(0, 1.08fr);
+  gap: 24px;
+  padding: 28px;
   overflow: hidden;
 }
 
-.skills-text-div {
-  margin-left: 50px;
-}
-
-.skills-main-div > * {
-  flex: 1;
-  margin-bottom: 30px;
+.skills-image-div {
+  @include neo-card($neoCyan, 8px 8px 0 0 $neoBlack);
+  padding: 18px;
 }
 
 .skills-image-div > img {
@@ -20,45 +19,49 @@
   height: auto;
 }
 
-.skills-heading {
-  font-size: 56px;
-  font-weight: 400;
-}
-.subTitle {
-  color: $subTitle;
+.skills-text-div {
+  @include neo-card($neoYellow, 8px 8px 0 0 $neoBlack);
+  padding: 24px;
+  margin-left: 0;
 }
 
-/* 媒体查询 */
-@media (max-width: 1380px) {
-  .skills-heading {
-    font-size: 40px;
+.skills-heading {
+  @include neo-heading(clamp(2.6rem, 4vw, 4.4rem));
+}
+
+.skills-text-subtitle {
+  margin: 16px 0 0;
+}
+
+.skills-text {
+  @include neo-card-small($neoWhite);
+  margin: 0 0 12px;
+  padding: 10px 12px;
+  color: $neoBlack;
+  font-family: "Courier New", Courier, monospace;
+  font-size: 0.8rem;
+  font-weight: 700;
+  line-height: 1.7;
+  text-transform: uppercase;
+}
+
+@media (max-width: 1180px) {
+  .skills-main-div {
+    grid-template-columns: minmax(0, 1fr);
   }
 }
+
 @media (max-width: 768px) {
-  .skills-heading {
-    font-size: 30px;
-    text-align: center;
-  }
-  .greeting-text-p {
-    font-size: 16px;
-    line-height: normal;
-  }
   .skills-main-div {
-    flex-direction: column;
+    padding: 18px;
   }
-  .skills-text-div {
-    margin-left: 0px;
-    margin: 20px;
-  }
-  .skills-text {
-    font-size: 16px;
-  }
+
+  .skills-heading,
   .skills-text-subtitle {
-    font-size: 16px;
     text-align: center;
   }
-  .skills-image-div {
-    /* display: none; */
-    order: 2;
+
+  .skills-text-div {
+    padding: 18px;
   }
 }

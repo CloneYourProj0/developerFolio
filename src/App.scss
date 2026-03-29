@@ -1,4 +1,5 @@
-@import "./globalColor";
+@import "./_neoBrutal";
+@import "./_globalColor";
 
 .App {
   text-align: center;
@@ -25,6 +26,30 @@
   color: $appLink;
 }
 
+.main {
+  width: 100%;
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 24px 20px 32px;
+}
+
+.heading {
+  @include neo-heading();
+}
+
 .subTitle {
-  color: $subTitle;
+  color: $neoBlack;
+  @include neo-mono;
+  font-size: 0.8rem;
+  line-height: 1.7;
+}
+
+@media (max-width: 768px) {
+  .main {
+    padding: 16px 12px 24px;
+  }
+
+  .subTitle {
+    font-size: 0.72rem;
+  }
 }

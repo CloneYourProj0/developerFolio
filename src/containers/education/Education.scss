@@ -1,50 +1,37 @@
-.education-heading {
-  font-size: 56px;
-  font-weight: 400;
-}
+@import "../../_neoBrutal";
 
 .education-section {
+  @include neo-card($neoWhite, 12px 12px 0 0 $neoBlack);
   display: flex;
   flex-direction: column;
-  width: 90%;
-  padding: 20px 0px;
-  margin: 0px auto;
-  margin-top: 2rem;
+  max-width: 1280px;
+  width: calc(100% - 40px);
+  padding: 28px;
+  margin: 24px auto 0;
 }
 
 .education-section > * {
-  flex: 1;
-  margin-bottom: 30px;
+  margin-bottom: 22px;
+}
+
+.education-heading {
+  @include neo-heading(clamp(2.5rem, 3.8vw, 4rem));
 }
 
 .education-card-container {
   display: flex;
   flex-direction: column;
-  padding-top: 20px;
-}
-
-@media (max-width: 1380px) {
-  .education-card-container {
-    padding-top: 0px;
-  }
-  .education-heading {
-    font-size: 40px;
-  }
-  .education-text-subtitle {
-    font-size: 18px;
-    text-align: center;
-  }
+  gap: 18px;
+  padding-top: 0;
 }
 
 @media (max-width: 768px) {
-  .education-card-container {
-    padding-top: 0px;
+  .education-section {
+    width: calc(100% - 24px);
+    padding: 18px;
   }
+
   .education-heading {
-    font-size: 30px;
     text-align: center;
-  }
-  .education-text-subtitle {
-    font-size: 16px;
   }
 }

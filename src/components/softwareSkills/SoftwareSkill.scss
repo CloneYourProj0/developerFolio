@@ -1,31 +1,63 @@
-@import "../../_globalColor";
+@import "../../_neoBrutal";
 
 .dev-icons {
   padding-left: 0;
   list-style: none;
-  font-size: 3rem;
   margin-bottom: 0px;
-  margin-top: 0px;
-  text-align: center;
+  margin-top: 24px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
 }
 
 .software-skill-inline {
-  display: inline-block;
-  margin-right: 20px;
-  margin-bottom: 20px;
+  @include neo-card-small($neoWhite);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-width: 92px;
+  min-height: 92px;
+  padding: 10px;
+  transition:
+    transform 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.software-skill-inline:nth-child(3n + 1) {
+  background: $neoCyan;
+}
+
+.software-skill-inline:nth-child(3n + 2) {
+  background: $neoPink;
+}
+
+.software-skill-inline:nth-child(3n) {
+  background: $neoYellow;
 }
 
 .software-skill-inline > i {
-  color: $subTitle;
+  color: $neoBlack;
+  font-size: 2.2rem;
 }
 
-.software-skill-inline > i:hover {
-  color: $skillsColor;
+.software-skill-inline:hover {
+  box-shadow: none;
+  transform: translate(4px, 4px);
 }
+
 .software-skill-inline > p {
-  color: $subTitle;
-  font-size: 10px;
+  margin: 10px 0 0;
+  color: $neoBlack;
+  font-family: "Courier New", Courier, monospace;
+  font-size: 0.62rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
 }
-.software-skill-inline > i:hover ~ p {
-  color: $skillsColor;
+
+@media (max-width: 768px) {
+  .dev-icons {
+    justify-content: center;
+  }
 }

@@ -1,27 +1,18 @@
-import React, {useState, useContext} from "react";
-import emoji from "react-easy-emoji";
+import React, {useContext} from "react";
 import StyleContext from "../../contexts/StyleContext";
 import "./ToggleSwitch.scss";
 
 const ToggleSwitch = () => {
-  const {isDark} = useContext(StyleContext);
-  const [isChecked, setChecked] = useState(isDark);
-  const styleContext = useContext(StyleContext);
+  const {isDark, changeTheme} = useContext(StyleContext);
 
   return (
-    <label className="switch">
-      <input
-        type="checkbox"
-        checked={isDark}
-        onChange={() => {
-          styleContext.changeTheme();
-          setChecked(!isChecked);
-        }}
-      />
-      <span className="slider round">
-        <span className="emoji">{isChecked ? emoji("🌜") : emoji("☀️")}</span>
+    <label className="switch" aria-label="Toggle color theme">
+      <input type="checkbox" checked={isDark} onChange={changeTheme} />
+      <span className="slider">
+        <span className="slider-copy">{isDark ? "Dark" : "Light"}</span>
       </span>
     </label>
   );
 };
+
 export default ToggleSwitch;

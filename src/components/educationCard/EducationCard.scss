@@ -1,134 +1,108 @@
-@import "../../_globalColor";
+@import "../../_neoBrutal";
 
 .education-card {
-  display: flex;
-  flex-direction: row;
-}
-
-.education-card:hover + .education-card-border {
-  border-color: $educationCardBorder;
-  width: 100%;
-  -webkit-transition: width 0.6s ease-in-out;
-  -moz-transition: width 0.6s ease-in-out;
-  -o-transition: width 0.6s ease-in-out;
-  transition: width 0.6s ease-in-out;
+  @include neo-card($neoYellow, 8px 8px 0 0 $neoBlack);
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 18px;
+  padding: 20px;
+  align-items: start;
 }
 
 .education-card-border {
-  height: 30px;
-  width: 80%;
-  border-top: 2px solid $lightBorder1;
-  margin-bottom: 20px;
-  -webkit-transition: width 0.6s ease-in-out;
-  -moz-transition: width 0.6s ease-in-out;
-  -o-transition: width 0.6s ease-in-out;
-  transition: width 0.6s ease-in-out;
+  display: none;
 }
 
-.education-head {
+.education-card-left {
   display: flex;
-  flex-direction: row;
+  align-items: flex-start;
+}
+
+.education-roundedimg {
+  width: 88px;
+  height: 88px;
+  object-fit: contain;
+  background: $neoWhite;
+  border: 4px solid $neoBlack;
+  border-radius: 0;
+  box-shadow: 4px 4px 0 0 $neoBlack;
+}
+
+.education-card-right {
+  max-width: none;
 }
 
 .education-text-school {
   margin: 0;
-  font-size: 28px;
-  font-weight: 700;
-  text-overflow: ellipsis;
-  overflow: hidden;
-  white-space: nowrap;
-  height: 27px;
+  color: $neoBlack;
+  font-size: 2rem;
+  font-weight: 900;
+  letter-spacing: -0.06em;
+  line-height: 0.95;
+  text-transform: uppercase;
 }
 
-.education-roundedimg {
-  object-fit: cover;
-  margin-right: 2rem;
-  width: 6rem;
-  height: 6rem;
-  box-shadow: 0 0.5rem 1rem $lightBoxShadowDarker;
-  border-radius: 50%;
-}
-
-.education-card-right {
-  max-width: 70%;
+.education-text-details {
+  margin-top: 14px;
 }
 
 .education-text-subHeader {
-  color: $textColor;
-  font-weight: 700;
-  font-size: 19px;
-  margin: 0px;
-  padding-top: 0.8rem;
-  line-height: normal;
+  margin: 0;
+  color: $neoBlack;
+  font-size: 1rem;
+  font-weight: 900;
+  line-height: 1.5;
+  text-transform: uppercase;
 }
 
 .education-text-duration {
-  color: $titleColor;
-  font-size: 19px;
-  margin: 0px;
-  padding-top: 0.5rem;
+  display: inline-flex;
+  margin: 14px 0 0;
+  padding: 6px 10px;
+  border: 2px solid $neoBlack;
+  background: $neoWhite;
+  color: $neoBlack;
+  font-family: "Courier New", Courier, monospace;
+  font-size: 0.74rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
 }
 
 .education-text-desc {
-  margin-top: 0.5rem;
-  margin-bottom: 0.5rem;
+  margin: 14px 0 0;
+  color: $neoBlack;
+  font-family: "Courier New", Courier, monospace;
+  font-size: 0.86rem;
+  line-height: 1.8;
+  text-transform: uppercase;
 }
 
 .education-text-bullets > ul {
-  margin-top: 0.5rem;
+  margin: 14px 0 0;
+  padding-left: 20px;
 }
 
-/* 媒体查询 */
-
-@media (max-width: 1380px) {
-  .education-card {
-    flex-direction: column;
-    padding-bottom: 10px;
-  }
-  .education-card-right {
-    max-width: 90%;
-  }
-  .education-card-border {
-    width: 90%;
-  }
-  .education-text-subHeader {
-    padding-top: 0.5rem;
-    font-size: 16px;
-  }
-  .education-text-school {
-    font-size: 20px;
-    height: 23px;
-  }
-  .education-text-duration {
-    font-size: 16px;
-  }
-  .education-roundedimg {
-    width: 4rem;
-    height: 4rem;
-    margin-bottom: 0.5rem;
-    margin-right: 0px;
-  }
+.education-text-bullets li {
+  margin-bottom: 8px;
+  color: $neoBlack;
+  font-family: "Courier New", Courier, monospace;
+  font-size: 0.78rem;
+  line-height: 1.7;
+  text-transform: uppercase;
 }
 
 @media (max-width: 768px) {
   .education-card {
+    grid-template-columns: minmax(0, 1fr);
     text-align: center;
   }
-  .education-card-right {
-    max-width: 100%;
+
+  .education-card-left {
+    justify-content: center;
   }
-  .education-card-border {
-    width: 100%;
-  }
-  .education-roundedimg {
-    margin-top: 10px;
-    width: 4rem;
-    height: 4rem;
-    margin-bottom: 1rem;
-    margin-right: 0;
-  }
+
   .education-text-bullets > ul {
-    max-width: 80%;
-    margin: auto;
+    text-align: left;
   }
 }

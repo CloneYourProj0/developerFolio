@@ -1,39 +1,46 @@
-@import "../../_globalColor";
+@import "../../_neoBrutal";
 
-.podcast-header-title {
-  font-size: 56px;
-  font-weight: 400;
-  line-height: 0px;
+.podcast-header {
+  @include neo-card($neoWhite, 12px 12px 0 0 $neoBlack);
+  padding: 24px;
+  margin-bottom: 24px;
 }
 
-.podcast {
-  width: 600px;
+.podcast-header-title {
+  @include neo-heading(clamp(2.5rem, 3.8vw, 4rem));
+}
+
+.podcast-header-subtitle {
+  margin: 16px 0 0;
 }
 
 .podcast-main-div {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-  gap: 1rem 1rem;
+  gap: 20px;
 }
-.subTitle {
-  color: $subTitle;
+
+.podcast-main-div > div {
+  @include neo-card($neoCyan, 8px 8px 0 0 $neoBlack);
+  padding: 18px;
+}
+
+.podcast {
+  width: 100%;
+  min-height: 190px;
+  border: 4px solid $neoBlack;
+  border-radius: 0;
+  box-shadow: 8px 8px 0 0 $neoBlack;
+  background: $neoWhite;
 }
 
 @media (max-width: 768px) {
-  .podcast-header-title {
-    font-size: 30px;
-    text-align: center;
-  }
-  .podcast-header-subtitle {
-    font-size: 16px;
-    line-height: normal;
-    text-align: center;
+  .podcast-header {
+    padding: 18px;
   }
 
-  .podcast {
-    width: 300px;
-  }
-  .podcast-main-div {
+  .podcast-header-title,
+  .podcast-header-subtitle {
     text-align: center;
   }
 }

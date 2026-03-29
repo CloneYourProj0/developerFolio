@@ -12,6 +12,11 @@
     url("./assets/fonts/Montserrat-Regular.ttf") format("woff");
   font-display: swap;
 }
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
 code {
   font-family: source-code-pro, Menlo, Monaco, Consolas, "Courier New",
     monospace;
@@ -19,12 +24,18 @@ code {
 html,
 body {
   scroll-behavior: smooth;
+  width: 100%;
+  overflow-x: hidden;
 }
 body {
   margin: 0;
   font: 19px / 23px Montserrat, "Montserrat", sans-serif;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+}
+#root {
+  width: 100%;
+  overflow-x: hidden;
 }
 /* 媒体查询 */
 @media (max-width: 1380px) {

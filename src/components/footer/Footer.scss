@@ -1,15 +1,31 @@
-@import "../../_globalColor";
-
-.footer-text {
-  text-align: center;
-  color: $subTitle !important;
-}
-
-.dark-mode {
-  color: $textColorDark !important;
-}
+@import "../../_neoBrutal";
 
 .footer-div {
-  margin-top: 2rem;
-  padding-bottom: 1rem;
+  max-width: 1280px;
+  margin: 2rem auto 0;
+  padding: 0 20px 24px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  justify-content: center;
+}
+
+.footer-text {
+  @include neo-card-small($neoWhite);
+  margin: 0;
+  padding: 10px 14px;
+  color: $neoBlack !important;
+  font-family: "Courier New", Courier, monospace;
+  font-size: 0.74rem;
+  font-weight: 700;
+  text-align: center;
+  text-transform: uppercase;
+}
+
+.footer-text a {
+  color: $neoBlack;
+}
+
+.footer-div .dark-mode {
+  color: $neoBlack !important;
 }

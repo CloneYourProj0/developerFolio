@@ -1,74 +1,76 @@
-@import "../../_globalColor";
+@import "../../_neoBrutal";
 
 .social-media-div {
-  font-size: 2em;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
 }
 
 .icon-button {
-  margin-bottom: 10px;
+  margin-bottom: 0;
 }
 
 .icon-button i {
-  color: $textColorDark;
-  border-radius: 2.6rem;
+  color: $neoBlack;
+  border: 2px solid $neoBlack;
+  border-radius: 0;
+  box-shadow: 4px 4px 0 0 $neoBlack;
   cursor: pointer;
   display: inline-block;
   font-size: 1.3rem;
-  height: 2.6rem;
-  line-height: 2.6rem;
-  margin: 0 5px;
+  height: 3rem;
+  line-height: 3rem;
+  margin: 0;
   position: relative;
   text-align: center;
-  -webkit-user-select: none;
-  -moz-user-select: none;
-  -ms-user-select: none;
   user-select: none;
-  width: 2.6rem;
-  margin-bottom: 10px;
-  transition: 0.2s ease-in;
+  width: 3rem;
+  transition:
+    transform 0.2s ease,
+    box-shadow 0.2s ease,
+    background-color 0.2s ease;
 }
 
 .facebook i {
-  background-color: $faceBook;
+  background-color: $neoBlue;
 }
 
 .linkedin i {
-  background-color: $linkedin;
+  background-color: $neoCyan;
 }
 
 .github i {
-  background-color: $github;
+  background-color: $neoWhite;
 }
 
 .gitlab i {
-  background-color: $gitlab;
+  background-color: $neoOrange;
 }
 
 .google i {
-  background-color: $google;
+  background-color: $neoPink;
 }
 
 .twitter i {
-  background-color: $twitter;
+  background-color: $neoPink;
 }
 
 .medium i {
-  background-color: $medium;
+  background-color: $neoLime;
 }
 
 .stack-overflow i {
-  background-color: $stackoverflow;
+  background-color: $neoGold;
 }
 
 .kaggle i {
-  background-color: $kaggle;
+  background-color: $neoYellow;
 }
 
 .instagram i {
-  background-color: $instagram;
+  background-color: $neoOrange;
 }
 
-/* 悬停过渡效果 */
 .twitter i:hover,
 .google i:hover,
 .gitlab i:hover,
@@ -79,12 +81,12 @@
 .stack-overflow i:hover,
 .kaggle i:hover,
 .medium i:hover {
-  background-color: $textColor;
+  box-shadow: none;
+  transform: translate(4px, 4px);
 }
 
-/* 媒体查询 */
 @media (max-width: 768px) {
   .social-media-div {
-    text-align: center;
+    justify-content: center;
   }
 }

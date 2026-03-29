@@ -1,34 +1,26 @@
-@import "../../_globalColor";
+@import "../../_neoBrutal";
+
+.achievement-main-div {
+  @include neo-card($neoWhite, 12px 12px 0 0 $neoBlack);
+  padding: 28px;
+}
 
 .achievement-heading {
-  font-size: 56px;
-  font-weight: 400;
-  line-height: normal;
-  margin: 0px;
-}
-.achievement-subtitle {
-  text-transform: uppercase;
-  margin: 0px;
-  margin-bottom: 50px;
-}
-.subTitle {
-  color: $subTitle;
+  @include neo-heading(clamp(2.5rem, 3.8vw, 4rem));
+  margin: 0;
 }
 
-/* 媒体查询 */
-@media (max-width: 1380px) {
-  .achievement-heading {
-    font-size: 40px;
-  }
+.achievement-subtitle {
+  margin: 16px 0 24px;
 }
+
 @media (max-width: 768px) {
-  .achievement-heading {
-    font-size: 30px;
-    text-align: center;
+  .achievement-main-div {
+    padding: 18px;
   }
+
+  .achievement-heading,
   .achievement-subtitle {
-    font-size: 16px;
-    line-height: normal;
     text-align: center;
   }
 }

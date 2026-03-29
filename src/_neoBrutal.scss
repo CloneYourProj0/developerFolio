@@ -1,0 +1,62 @@
+$neoBlack: #000000;
+$neoWhite: #ffffff;
+$neoYellow: #ffef5a;
+$neoPink: #ff5c8d;
+$neoCyan: #00e7ff;
+$neoOrange: #ff8a3d;
+$neoBlue: #8cc9ff;
+$neoLime: #9cff57;
+$neoGold: #ffb703;
+
+@mixin neo-mono {
+  font-family: "Courier New", Courier, monospace;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+@mixin neo-heading($size: clamp(2.6rem, 4vw, 4.6rem)) {
+  margin: 0;
+  color: $neoBlack;
+  font-size: $size;
+  font-weight: 900;
+  line-height: 0.92;
+  letter-spacing: -0.08em;
+  text-transform: uppercase;
+}
+
+@mixin neo-card($bg: $neoWhite, $shadow: 8px 8px 0 0 $neoBlack) {
+  border: 4px solid $neoBlack;
+  border-radius: 0;
+  background: $bg;
+  box-shadow: $shadow;
+}
+
+@mixin neo-card-small($bg: $neoWhite, $shadow: 4px 4px 0 0 $neoBlack) {
+  border: 2px solid $neoBlack;
+  border-radius: 0;
+  background: $bg;
+  box-shadow: $shadow;
+}
+
+@mixin neo-button($bg: $neoWhite, $fg: $neoBlack, $shadow: 8px 8px 0 0 $neoBlack) {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 54px;
+  padding: 0 22px;
+  border: 4px solid $neoBlack;
+  border-radius: 0;
+  background: $bg;
+  box-shadow: $shadow;
+  color: $fg;
+  font-size: 0.9rem;
+  font-weight: 900;
+  letter-spacing: 0.04em;
+  text-decoration: none;
+  text-transform: uppercase;
+  transition:
+    transform 0.2s ease,
+    box-shadow 0.2s ease,
+    background-color 0.2s ease,
+    color 0.2s ease;
+}

@@ -1,105 +1,98 @@
-@import "../../_globalColor";
-
-.profile-image {
-  border-radius: 50%;
-  border: 0.5rem solid $githubProfileCardBorder;
-  margin-left: auto;
-  width: 100%;
-  max-width: 350px;
-  height: auto;
-  box-shadow: $lightBoxShadow 0 30px 30px -30px;
-  transition: all 0.3s ease-out;
-}
-
-.profile-image:hover {
-  box-shadow: none;
-}
+@import "../../_neoBrutal";
 
 .prof-title {
-  margin: 0;
-  font-size: 40px;
-  font-weight: 400;
-}
-
-.location-div {
-  text-shadow: $githubProfileCardLocationTS;
-}
-
-.opp-div {
-  padding-bottom: 1rem;
+  @include neo-heading(clamp(2.5rem, 3.8vw, 4rem));
+  margin-bottom: 22px;
 }
 
 .row {
-  display: flex;
+  @include neo-card($neoWhite, 12px 12px 0 0 $neoBlack);
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(280px, 0.95fr);
+  gap: 24px;
+  padding: 28px;
 }
 
 .main-content-profile {
-  flex: 80%;
+  @include neo-card($neoYellow, 8px 8px 0 0 $neoBlack);
+  padding: 22px;
 }
 
 .image-content-profile {
-  text-align: right;
-  flex: 20%;
-  max-width: 100%;
+  @include neo-card($neoCyan, 8px 8px 0 0 $neoBlack);
+  padding: 18px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.profile-image {
+  width: 100%;
+  max-width: 300px;
   height: auto;
+  border: 4px solid $neoBlack;
+  border-radius: 0;
+  box-shadow: 8px 8px 0 0 $neoBlack;
+  background: $neoWhite;
 }
 
 .bio-text {
-  line-height: 30px;
-  font-size: 22px;
+  margin: 18px 0 0;
+  color: $neoBlack;
+  font-size: 1.2rem;
+  font-weight: 900;
+  line-height: 1.4;
+  text-transform: uppercase;
+}
+
+.location-div,
+.opp-div {
+  margin-top: 14px;
 }
 
 .desc-prof {
-  line-height: 45px;
-  font-size: 19px;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: $neoBlack;
+  font-family: "Courier New", Courier, monospace;
+  font-size: 0.82rem;
+  font-weight: 700;
+  line-height: 1.8;
+  text-transform: uppercase;
 }
 
-.subTitle {
-  color: $subTitle;
+.location-div svg {
+  flex: 0 0 auto;
+}
+
+@media (max-width: 960px) {
+  .row {
+    grid-template-columns: minmax(0, 1fr);
+  }
 }
 
 @media (max-width: 768px) {
+  .prof-title {
+    text-align: center;
+  }
+
   .row {
-    display: flex;
-    flex-direction: column;
+    padding: 18px;
   }
 
   .main-content-profile {
-    text-align: center;
     order: 2;
-  }
-
-  .bio-text {
-    font-size: 16px;
+    text-align: center;
   }
 
   .image-content-profile {
-    margin-left: auto;
-    margin-right: auto;
     order: 1;
   }
 
+  .location-div,
+  .opp-div,
   .desc-prof {
-    line-height: 30px;
-    font-size: 16px;
-  }
-
-  .profile-image {
-    margin-left: auto;
-    margin-right: auto;
-    width: 100%;
-    max-width: 250px;
-    height: auto;
-  }
-
-  .profile-image:hover {
-    box-shadow: $lightBoxShadow 0 50px 50px -50px;
-    transition: 0.3s ease-out;
-  }
-
-  .prof-title {
-    padding-bottom: 1rem;
-    font-size: 32px;
-    text-align: center;
+    justify-content: center;
   }
 }

@@ -1,23 +1,33 @@
+@import "../../_neoBrutal";
+
+.tw-main-div {
+  width: calc(100% - 40px);
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 24px 20px 32px;
+}
+
 .centerContent {
-  text-align: center;
-  margin: auto;
+  @include neo-card($neoWhite, 12px 12px 0 0 $neoBlack);
   display: block;
   margin: 0 auto;
-  padding: 1.5rem;
+  padding: 18px;
+  text-align: center;
 }
-.tw-main-div {
-  margin-left: 15px;
-  margin-right: 15px;
-  margin-bottom: 15px;
-  width: auto;
-  padding: 1.5rem;
-}
+
 .twitter-component {
   width: auto;
-  padding: 1.5rem;
+  padding: 0;
 }
 
 .timeline-Header-title {
   font-size: 56px;
   font-weight: 100 !important;
+}
+
+@media (max-width: 768px) {
+  .tw-main-div {
+    width: calc(100% - 24px);
+    padding: 16px 12px 24px;
+  }
 }

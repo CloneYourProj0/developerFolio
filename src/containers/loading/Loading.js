@@ -3,7 +3,7 @@ import "./loading.scss";
 
 export default function Loading() {
   return (
-    <div className="centerContent">
+    <div className="loading-center-content">
       <div className="sk-circle">
         <div className="sk-circle1 sk-child"></div>
         <div className="sk-circle2 sk-child"></div>
@@ -18,6 +18,7 @@ export default function Loading() {
         <div className="sk-circle11 sk-child"></div>
         <div className="sk-circle12 sk-child"></div>
       </div>
+      <p className="loading-label">Loading section</p>
     </div>
   );
 }

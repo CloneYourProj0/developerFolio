@@ -2,108 +2,90 @@
 
 .switch {
   position: relative;
-  display: inline-block;
-  width: 50px;
-  height: 26px;
+  display: inline-flex;
+  width: 104px;
+  height: 36px;
 }
 
-/* 修复可见的滑块复选框样式 */
-input {
-  transform: scale(0.5);
+.switch input {
+  position: absolute;
+  opacity: 0;
+  width: 0;
+  height: 0;
 }
 
 .slider {
   position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  padding: 0 10px;
+  border: 2px solid #000;
+  border-radius: 0;
+  background: #ffffff;
+  box-shadow: 4px 4px 0 0 #000;
   cursor: pointer;
-  top: 0;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  background-color: $toggleSwitchSliderBG;
-  -webkit-transition: 0.4s;
-  transition: 0.4s;
+  transition:
+    transform 0.2s ease,
+    box-shadow 0.2s ease,
+    background-color 0.2s ease;
 }
 
 .slider::before {
-  position: absolute;
   content: "";
-  height: 26px;
-  width: 28px;
+  position: absolute;
+  top: 0;
   left: 0;
-  bottom: 0;
-  background-color: $textColorDark;
-  -webkit-transition: 0.4s;
-  transition: 0.4s;
+  width: 38px;
+  height: 100%;
+  background: #ffef5a;
+  border-right: 2px solid #000;
+  transition: transform 0.2s ease;
 }
 
-input:checked + .slider {
-  background-color: $toggleCheck;
+.slider-copy {
+  position: relative;
+  z-index: 1;
+  color: #000;
+  font-family: "Courier New", Courier, monospace;
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
 }
 
-input:focus + .slider {
-  box-shadow: $toggleCheck;
+.switch:hover .slider,
+.switch:focus-within .slider {
+  box-shadow: none;
+  transform: translate(4px, 4px);
+  outline: none;
 }
 
-input:checked + .slider::before,
-input:checked + .slider > .emoji {
-  -webkit-transform: translateX(26px);
-  -ms-transform: translateX(26px);
-  transform: translateX(26px);
+.switch input:checked + .slider {
+  background: #000000;
 }
 
-/* 圆角滑块 */
-.slider.round {
-  border-radius: 34px;
-  display: flex;
-  align-items: center;
+.switch input:checked + .slider::before {
+  transform: translateX(64px);
+  background: #00e7ff;
 }
 
-.slider.round::before {
-  border-radius: 50%;
-  display: grid;
-  place-items: center;
+.switch input:checked + .slider .slider-copy {
+  color: #ffffff;
 }
 
-.slider::after {
-  display: inline;
-  position: absolute;
-  right: 9.3%;
-  bottom: 17.5%;
-}
-
-input:checked + .slider::after {
-  display: inline;
-  position: absolute;
-  right: 56.3%;
-  bottom: 14.5%;
-}
-
-.emoji {
-  z-index: 10;
-  display: flex;
-  align-items: center;
-  margin-left: 2px;
-}
-
-@media all and (max-width: 786px) and (min-width: 425px) {
-  input:checked + .slider::after {
-    right: 60.3%;
-    bottom: 20.5%;
+@media (max-width: 767px) {
+  .switch {
+    width: 96px;
+    height: 34px;
   }
-  .slider::after {
-    right: 15.3%;
-    bottom: 22.5%;
-  }
-}
 
-@media all and (max-width: 2560px) and (min-width: 1552px) {
-  .slider::after {
-    bottom: 12.5% !important;
+  .slider::before {
+    width: 34px;
   }
-}
 
-@media all and (max-width: 1552px) and (min-width: 1440px) {
-  .slider::after {
-    bottom: 7.5% !important;
+  .switch input:checked + .slider::before {
+    transform: translateX(58px);
   }
 }
